@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ article.title }} - Новостной сайт{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <article>
+        <h1 class="mb-3">{{ article.title }}</h1>
+        
+        <div class="mb-3">
+            <small class="text-muted">Опубликовано: {{ article.published_at|date:"d.m.Y H:i" }}</small>
+        </div>
+        
+        <div class="mb-3">
+            <strong>Разделы:</strong>
+            {% for scope in article.scopes.all %}
+                <span class="badge {% if scope.is_main %}bg-primary{% else %}bg-secondary{% endif %}">
+                    {{ scope.tag.name }}
+                </span>
+            {% endfor %}
+        </div>
+        
+        {% if article.image %}
+        <div class="mb-4">
+            <img src="{{ article.image.url }}" alt="{{ article.title }}" class="img-fluid rounded">
+        </div>
+        {% endif %}
+        
+        <div class="article-text">
+            {{ article.text|linebreaks }}
+        </div>
+    </article>
+    
+    <div class="mt-4 mb-5">
+        <a href="{% url 'article_list' %}" class="btn btn-secondary">← Вернуться к списку</a>
+    </div>
+</div>
+{% endblock %}
